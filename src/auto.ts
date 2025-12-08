@@ -1,50 +1,36 @@
+//creaamos una clase 
 class Auto {
-
+    //hacemos un metodo para acelerar el auto 
     acelerar(velocidadActual: number, incremento: number): number {
-        if (incremento <= 0) {
-            throw new Error("El incremento debe ser mayor que cero.");
-        }
-
+        //retornamos la velocidad actual mas el incremeneto 
         return velocidadActual + incremento;
     }
-
+    //hacemos otro metodo para frenar el auto 
     frenar(velocidadActual: number, decremento: number): number {
-        if (decremento <= 0) {
-            throw new Error("El decremento debe ser mayor que cero.");
-        }
-
-        const nuevaVelocidad = velocidadActual - decremento;
-        return nuevaVelocidad < 0 ? 0 : nuevaVelocidad;
+        //retornamos la velocidad actual menos el decremento 
+        return velocidadActual - decremento;
     }
-
-    recorrer(distancia: number, tiempo: number): number {
-        if (distancia <= 0) {
-            throw new Error("La distancia debe ser mayor que cero.");
-        }
-
-        if (tiempo <= 0) {
-            throw new Error("El tiempo debe ser mayor que cero.");
-        }
-
-        return distancia / tiempo;
+    // por ultimo hacemos un meotodo para caalculaar la velocidad promedio
+    velocidadPromedio(distancia: number, tiempo: number): number {
+        //retornamos la distancia dividida por el tiempo 
+        return distancia /  tiempo;
     }
+    // pruebs xxdd
 }
-
-function main() {
-    const auto = new Auto();
-
-    let velocidad = 0;
-
-    console.log("Velocidad inicial:", velocidad);
-
-    velocidad = auto.acelerar(velocidad, 50);
-    console.log("Después de acelerar:", velocidad);
-
-    velocidad = auto.frenar(velocidad, 20);
-    console.log("Después de frenar:", velocidad);
-
-    const velocidadMedia = auto.recorrer(100, 2);
-    console.log("Velocidad media en el trayecto:", velocidadMedia, "km/h");
-}
-
-main()
+//pruebas del codigo 
+//creamos un nuevo objeto de la clase 
+const auto = new Auto();
+//declarmos una variable para la velocidad actual 
+let velocidad = 50;
+//llamamos al metodo acelerar y le pasamos la velocidad actual y el incremento 
+velocidad = auto.acelerar(velocidad,20);
+//mostramos en consola la nueva velocidad 
+console.log("Velocidad despues de acelerar:", velocidad);
+//llamamos al metodo frenar y pasamos la velocidad actual y el decremento 
+velocidad = auto.frenar( velocidad,15);
+//mostramos en consola la velocidad despues de frenar 
+console.log("Velocidad despues de frenar:", velocidad);
+//llamamos al metodo velocidadpromedio 
+let velocidadProm = auto.velocidadPromedio(150, 2);
+//mostramos en consola la velocidad promedio 
+console.log("velocidaad promedio:", velocidadProm);

@@ -1,64 +1,35 @@
+// Definimos una clase llamada Banco
 class Banco {
 
-    depositar (saldo: number, monto: number): number {
+  // Método para depositar dinero
+  depositar(saldo: number, monto: number): number {
+    // Retorna el saldo actual sumado con el monto depositado
+    return saldo + monto;
+  }
 
-        if (monto <= 0) {
-            throw new Error("El monto a depositar debe ser mayor que cero.");
-        }   
-
-        return saldo + monto;
+  // Método para retirar dinero
+  retirar(saldo: number, monto: number): number {
+    // Si el monto que se quiere retirar es mayor al saldo disponible
+    if (monto > saldo) {
+      // Lanzamos un error indicando que no hay fondos suficientes
+      throw new Error("Fondos insuficientes");
     }
 
-    retirar (saldo: number, monto: number): number {
-        if (monto > saldo) {
-            throw new Error("Fondos insuficientes.");
-        }   
+    // Si hay suficiente dinero, se resta el monto al saldo
+    return saldo - monto;
+  }
 
-        if (monto <= 0) {
-            throw new Error("El monto a retirar debe ser mayor que cero.");
-        }
-        return saldo - monto;
+  // Método para transferir dinero desde una cuenta origen
+  transferir(saldoOrigen: number, monto: number): number {
+    // Verificamos si el saldo es menor al monto que se quiere transferir
+    if (monto > saldoOrigen) {
+      // Si no alcanza el saldo, lanzamos un error
+      throw new Error("No se puede transferir más del saldo disponible");
     }
 
-
-    transferir (saldoOrigen: number, monto: number):  number {
-        if (monto > saldoOrigen) {
-            throw new Error("No se puede transferir mas del saldo disponible.");
-        }
-
-        if (monto <= 0) {
-            throw new Error("El monto a transferir debe ser mayor que cero.");
-        }
-
-        return saldoOrigen - monto; 
-    }
-    
-    consultarSaldo (saldo: number): number {
-        if (saldo < 0) {
-            throw new Error("El saldo no puede ser negativo.");
-        }                       
-        return saldo;
-    }   
+    // Si hay suficiente dinero, restamos el monto y retornamos el nuevo saldo
+    return saldoOrigen - monto;
+  }
 
 }
-
-function main() {   
-
-
-    const banco = new Banco ();
-
-    let saldo = 100;
-
-    console.log ("saldo inicial:" , saldo);
-    saldo = banco.depositar (saldo, 90);
-
-    console.log ("Despues de depositar:" , saldo);
-    saldo = banco.retirar (saldo, 40);
-
-    console.log ("despues de transferir:" , saldo);
-    saldo = banco.transferir (saldo , 70);
-
-    console.log("Saldo final:" , banco.consultarSaldo(saldo));
-
-}
-main ();
+ 
